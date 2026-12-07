@@ -1,56 +1,116 @@
-# Welcome to your Expo app 👋
+# Aplikasi Laporan Kondisi Lapangan
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplikasi mobile untuk mencatat kondisi suatu lokasi di lapangan. Dibuat dengan **React Native (Expo)** dan **TypeScript**, dengan penyimpanan data lokal menggunakan **SQLite** (`expo-sqlite`), sehingga data tetap tersimpan di perangkat dan aplikasi bisa dipakai tanpa koneksi internet.
 
-## Get started
+## Fitur
 
-1. Install dependencies
+- **Create**: menambah laporan baru (lokasi, status kondisi, catatan).
+- **Read**: menampilkan daftar semua laporan, terbaru di atas.
+- **Update**: mengubah laporan yang sudah tersimpan.
+- **Delete**: menghapus laporan dengan konfirmasi.
+- Status kondisi berwarna: **Aman** (hijau), **Perlu Perbaikan** (oranye), **Bahaya** (merah).
 
-   ```bash
-   npm install
-   ```
+## Teknologi
 
-2. Start the app
+- React Native + Expo (file-based routing dengan Expo Router)
+- TypeScript
+- expo-sqlite (API modern: `openDatabaseAsync`, `execAsync`, `runAsync`, `getAllAsync`)
+- react-native-safe-area-context
 
-   ```bash
-   npx expo start
-   ```
+## Struktur Proyek
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+LaporanLapangan/
+├── database.ts          # Inisialisasi database dan fungsi CRUD
+├── src/
+│   └── app/
+│       └── index.tsx    # Tampilan utama (form + daftar laporan)
+├── assets/
+│   └── screenshots/     # Screenshot untuk README
+├── package.json
+└── README.md
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Cara Menjalankan
 
-### Other setup steps
+### 1. Persiapan
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- Pasang **Node.js** (disarankan versi LTS).
+- Pasang aplikasi **Expo Go** di HP (Android/iOS), atau siapkan emulator Android.
+- Pastikan HP dan laptop terhubung ke **jaringan Wi-Fi yang sama**.
 
-## Learn more
+### 2. Pasang dependensi
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm install
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Jika `expo-sqlite` atau `react-native-safe-area-context` belum terpasang:
 
-## Join the community
+```bash
+npx expo install expo-sqlite react-native-safe-area-context
+```
 
-Join our community of developers creating universal apps.
+### 3. Jalankan aplikasi
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npx expo start
+```
+
+Jika muncul error cache, jalankan dengan cache dibersihkan:
+
+```bash
+npx expo start -c
+```
+
+### 4. Buka di perangkat
+
+- **HP**: scan QR code yang muncul di terminal menggunakan **Expo Go**.
+- **Emulator Android**: tekan `a` di terminal.
+
+> **Catatan:** jangan membuka lewat browser (tekan `w`). SQLite di web membutuhkan konfigurasi tambahan dan masih eksperimental, sehingga aplikasi ini dijalankan di HP atau emulator.
+
+## Cara Menggunakan
+
+1. **Tambah laporan**: isi *Lokasi / Titik Pantau*, pilih *Status Kondisi*, tulis *Catatan*, lalu tekan **Simpan Laporan**. Kolom lokasi wajib diisi.
+2. **Lihat laporan**: laporan yang tersimpan muncul di daftar di bawah formulir.
+3. **Edit laporan**: tekan **Edit** pada laporan, ubah isinya, lalu tekan **Update Laporan**. Tekan **Batal** untuk membatalkan.
+4. **Hapus laporan**: tekan **Hapus**, lalu konfirmasi.
+
+## Tampilan Aplikasi
+
+### 1. Aplikasi tanpa data
+
+Tampilan awal saat belum ada laporan yang tersimpan.
+
+![Aplikasi tanpa data](assets/screenshots/tanpa-data.png)
+
+### 2. Aplikasi dengan data
+
+Tampilan daftar setelah beberapa laporan ditambahkan.
+
+![Aplikasi dengan data](assets/screenshots/dengan-data.png)
+
+### 3. Aplikasi tambah / edit data
+
+Tampilan formulir saat menambah laporan baru atau mengedit laporan yang sudah ada.
+
+![Aplikasi tambah dan edit data](assets/screenshots/tambah-edit.png)
+
+## Struktur Database
+
+Tabel `laporan` pada file `laporan_lapangan.db`:
+
+| Kolom       | Tipe    | Keterangan                                |
+|-------------|---------|-------------------------------------------|
+| `id`        | INTEGER | Primary key, auto increment               |
+| `lokasi`    | TEXT    | Nama lokasi / titik pantau (wajib)        |
+| `kondisi`   | TEXT    | Aman / Perlu Perbaikan / Bahaya           |
+| `deskripsi` | TEXT    | Catatan temuan di lapangan                |
+| `tanggal`   | TEXT    | Waktu laporan dibuat (format Indonesia)   |
+
+## Referensi
+
+- [Dokumentasi Expo](https://docs.expo.dev/)
+- [Dokumentasi Expo SQLite](https://docs.expo.dev/versions/latest/sdk/sqlite/)
+- [Expo Router](https://docs.expo.dev/router/introduction)
