@@ -25,8 +25,6 @@ LaporanLapangan/
 ├── src/
 │   └── app/
 │       └── index.tsx    # Tampilan utama (form + daftar laporan)
-├── assets/
-│   └── screenshots/     # Screenshot untuk README
 ├── package.json
 └── README.md
 ```
@@ -83,19 +81,19 @@ npx expo start -c
 
 Tampilan awal saat belum ada laporan yang tersimpan.
 
-![Aplikasi tanpa data](assets/screenshots/tanpa-data.png)
+<img src="https://github.com/user-attachments/assets/bf10d41e-50da-4fa7-af5d-5571fd687d94" alt="Aplikasi tanpa data" width="300" />
 
 ### 2. Aplikasi dengan data
 
 Tampilan daftar setelah beberapa laporan ditambahkan.
 
-![Aplikasi dengan data](assets/screenshots/dengan-data.png)
+<img src="https://github.com/user-attachments/assets/621f1698-0034-4f13-8ae4-d310ab2666f9" alt="Aplikasi dengan data" width="300" />
 
 ### 3. Aplikasi tambah / edit data
 
 Tampilan formulir saat menambah laporan baru atau mengedit laporan yang sudah ada.
 
-![Aplikasi tambah dan edit data](assets/screenshots/tambah-edit.png)
+<img src="https://github.com/user-attachments/assets/e82de84a-fc4c-403d-b920-6a2217bb32a1" alt="Aplikasi tambah dan edit data" width="300" />
 
 ## Struktur Database
 
